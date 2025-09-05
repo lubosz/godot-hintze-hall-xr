@@ -1,19 +1,12 @@
-[gd_scene load_steps=39 format=3 uid="uid://cjat5u6nsihgw"]
+[gd_scene load_steps=29 format=3 uid="uid://cjat5u6nsihgw"]
 
 [ext_resource type="PackedScene" uid="uid://cvn48xcmsmkrb" path="res://game/zones/zone_base.tscn" id="1_sk0kv"]
 [ext_resource type="Material" uid="uid://csepeix2yvih" path="res://assets/prototype_materials/grass.tres" id="2_uryyw"]
 [ext_resource type="Material" uid="uid://c7prktlpm7tmm" path="res://assets/prototype_materials/forest.tres" id="3_wfk2d"]
 [ext_resource type="Resource" uid="uid://to5lown6orfd" path="res://game/zones/outside/outside_zone_info.tres" id="3_wyepd"]
 [ext_resource type="Script" uid="uid://cp7l8w0oehfeo" path="res://components/helpers/scatter.gd" id="4_v2d8i"]
-[ext_resource type="Material" uid="uid://c386ygo86nqfc" path="res://assets/prototype_materials/wood_brown.tres" id="4_yw2go"]
-[ext_resource type="Material" uid="uid://cjylinr1vdjcw" path="res://assets/prototype_materials/dark_brown.tres" id="5_peq87"]
 [ext_resource type="Material" uid="uid://ccdofvku4c7w3" path="res://assets/prototype_materials/stone_grey.tres" id="6_y2a7s"]
-[ext_resource type="PackedScene" uid="uid://vm423o6hdlya" path="res://components/helpers/zone_switch_area.tscn" id="7_omnq0"]
 [ext_resource type="Environment" uid="uid://er867l7dl10j" path="res://default_env.tres" id="8_82q6b"]
-[ext_resource type="PackedScene" uid="uid://c4rpcr7s5pt3v" path="res://game/items/rock/rock.tscn" id="12_cxbia"]
-[ext_resource type="PackedScene" uid="uid://chch4r7wddwdj" path="res://game/objects/storage/storage_box.tscn" id="13_galon"]
-[ext_resource type="PackedScene" uid="uid://dbepe4i2q62yy" path="res://game/items/crate/crate.tscn" id="13_mtgv7"]
-[ext_resource type="PackedScene" uid="uid://c33bpwxnrb0gr" path="res://game/items/toolbox/toolbox.tscn" id="14_68l3l"]
 [ext_resource type="PackedScene" uid="uid://clc5dre31iskm" path="res://addons/godot-xr-tools/xr/start_xr.tscn" id="15_vljgg"]
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_2oy5v"]
@@ -108,16 +101,6 @@ rings = 3
 
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_f4wyk"]
 points = PackedVector3Array(-1.7634, 0, -2.42705, -1.24728, -1.41425, -1.71626, -2.85317, 0, 0.926607, -1.24728, 1.41386, -1.71626, 1.76284, 0, -2.42705, 1.24673, -1.41425, -1.71626, 0, -2, -0.000390053, -2.01755, -1.41425, 0.655149, -2.01755, 1.41386, 0.655149, 0, 0, 3, 0, 2, -0.000390053, 1.24673, 1.41386, -1.71626, 2.85317, 0, 0.926607, 2.01699, -1.41425, 0.655149, 0, -1.41425, 2.12081, 0, 1.41386, 2.12081, 2.01699, 1.41386, 0.655149)
-
-[sub_resource type="BoxMesh" id="BoxMesh_s0cu3"]
-material = ExtResource("5_peq87")
-size = Vector3(1, 3, 0.2)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_lsqhn"]
-size = Vector3(1, 3, 0.1)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_wdgkd"]
-size = Vector3(1, 3, 0.2)
 
 [node name="OutsideZone" instance=ExtResource("1_sk0kv")]
 zone_info = ExtResource("3_wyepd")
@@ -269,66 +252,7 @@ mesh = SubResource("SphereMesh_6ysum")
 transform = Transform3D(1, -1.42492e-07, 0, 3.63216e-08, 1, 0, 0, 1.49012e-08, 1, 0, 0, 0)
 shape = SubResource("ConvexPolygonShape3D_f4wyk")
 
-[node name="HouseEntrance" type="Node3D" parent="." index="2"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -8.6)
-
-[node name="Exterior" type="CSGPolygon3D" parent="HouseEntrance" index="0"]
-use_collision = true
-polygon = PackedVector2Array(-3, 0, -3, 3, 0, 5, 3, 3, 3, 0, 0.5, 0, 0.5, 3, -0.5, 3, -0.5, 0)
-material = ExtResource("4_yw2go")
-
-[node name="Door" type="StaticBody3D" parent="HouseEntrance" index="1"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -0.5)
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="HouseEntrance/Door" index="0"]
-mesh = SubResource("BoxMesh_s0cu3")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="HouseEntrance/Door" index="1"]
-shape = SubResource("BoxShape3D_lsqhn")
-
-[node name="ToHouseInterior" parent="." index="3" instance=ExtResource("7_omnq0")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -8.7)
-zone_scene = "res://game/zones/house_interior/house_interior_zone.tscn"
-spawn_node_name = "FromOutside"
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="ToHouseInterior" index="0"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
-shape = SubResource("BoxShape3D_wdgkd")
-
-[node name="FromHouseInterior" type="Marker3D" parent="." index="4"]
-transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0, -7.6)
-
-[node name="Rock1" parent="." index="5" instance=ExtResource("12_cxbia")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.02816, 0.159056, 5.29193)
-item_id = "rock_outside_1"
-
-[node name="Rock2" parent="." index="6" instance=ExtResource("12_cxbia")]
-transform = Transform3D(0.5, 0, 0.866025, 0, 1, 0, -0.866025, 0, 0.5, 4.52816, 0.159056, 5.29193)
-item_id = "rock_outside_2"
-
-[node name="Rock3" parent="." index="7" instance=ExtResource("12_cxbia")]
-transform = Transform3D(0.258819, 0, 0.965926, 0, 1, 0, -0.965926, 0, 0.258819, 4.82816, 0.159056, 5.69193)
-item_id = "rock_outside_3"
-
-[node name="Crate1" parent="." index="8" instance=ExtResource("13_mtgv7")]
-transform = Transform3D(0.965926, 0, -0.258819, 0, 1, 0, 0.258819, 0, 0.965926, -6, 0.5, -8.6)
-item_id = "crate_outside_1"
-
-[node name="Crate2" parent="." index="9" instance=ExtResource("13_mtgv7")]
-transform = Transform3D(0.996195, 0, 0.0871557, 0, 1, 0, -0.0871557, 0, 0.996195, -4.7, 0.5, -8.6)
-item_id = "crate_outside_2"
-
-[node name="Crate3" parent="." index="10" instance=ExtResource("13_mtgv7")]
-transform = Transform3D(1, 0, -2.23517e-08, 0, 1, 0, 2.23517e-08, 0, 1, -5.4, 1.5, -8.6)
-item_id = "crate_outside_3"
-
-[node name="StorageBox" parent="." index="11" instance=ExtResource("13_galon")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -9)
-
-[node name="Toolbox" parent="." index="12" instance=ExtResource("14_68l3l")]
-transform = Transform3D(0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, 0.707107, 6, 0.117771, 4)
-
-[node name="StartXR" parent="." index="13" instance=ExtResource("15_vljgg")]
+[node name="StartXR" parent="." index="2" instance=ExtResource("15_vljgg")]
 
 [editable path="XROrigin3D/LeftHand/CollisionHandLeft/LeftHand"]
 [editable path="XROrigin3D/LeftHand/CollisionHandLeft/LeftHand/Hand_Nails_low_L"]
