@@ -166,7 +166,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
 shape = SubResource("BoxShape3D_ivc2m")
 
 [node name="Boundary1" type="StaticBody3D" parent="World" index="3"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -10)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -28.4221)
 visible = false
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="World/Boundary1" index="0"]
@@ -177,7 +177,7 @@ mesh = SubResource("QuadMesh_mq77n")
 shape = SubResource("BoxShape3D_cvifd")
 
 [node name="Boundary2" type="StaticBody3D" parent="World" index="4"]
-transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 10, 2, 0)
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 15.6453, 2, 0)
 visible = false
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="World/Boundary2" index="0"]
@@ -188,7 +188,7 @@ mesh = SubResource("QuadMesh_mq77n")
 shape = SubResource("BoxShape3D_cvifd")
 
 [node name="Boundary3" type="StaticBody3D" parent="World" index="5"]
-transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 0, 2, 10)
+transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 0, 2, 25.606)
 visible = false
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="World/Boundary3" index="0"]
@@ -199,7 +199,7 @@ mesh = SubResource("QuadMesh_mq77n")
 shape = SubResource("BoxShape3D_cvifd")
 
 [node name="Boundary4" type="StaticBody3D" parent="World" index="6"]
-transform = Transform3D(1.31134e-07, 0, 1, 0, 1, 0, -1, 0, 1.31134e-07, -10, 2, 0)
+transform = Transform3D(1.31134e-07, 0, 1, 0, 1, 0, -1, 0, 1.31134e-07, -15.4812, 2, 0)
 visible = false
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="World/Boundary4" index="0"]
