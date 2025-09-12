@@ -6,6 +6,6 @@
 sky_material = SubResource("ProceduralSkyMaterial_qmfyt")
 
 [resource]
-background_mode = 2
+background_mode = 1
 sky = SubResource("1")
 sky_rotation = Vector3(0, 2.35619, 0)
